@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIS CLEANING – We Make It Clean</title>
+<style>
+*{
+  box-sizing: border-box;
+}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: linear-gradient(135deg, #e6f3ff, #cce7ff, #b3daff);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  padding:20px;
+}
+.card{
+  background:#ffffff;
+  width:100%;
+  max-width:420px;
+  border-radius:24px;
+  padding:32px 24px;
+  box-shadow:0 20px 60px rgba(0,80,160,0.2);
+  animation: fadeIn 0.6s ease-out;
+}
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+.logo{
+  display:flex;
+  justify-content:center;
+  margin-bottom:16px;
+  animation: slideDown 0.8s ease-out;
+}
+@keyframes slideDown{
+  from{
+    opacity:0;
+    transform:translateY(-30px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+.logo img{
+  width:100px;
+  height:auto;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+}
+h1{
+  text-align:center;
+  margin:8px 0 0;
+  color:#0a3d62;
+  font-size:28px;
+  font-weight:700;
+  letter-spacing:-0.5px;
+}
+.tagline{
+  text-align:center;
+  color:#3c6382;
+  font-size:15px;
+  margin-top:6px;
+  font-weight:500;
+}
+.desc{
+  text-align:center;
+  font-size:14px;
+  margin:20px 0 24px;
+  color:#34495e;
+  line-height:1.7;
+  padding:16px;
+  background:#f8fcff;
+  border-radius:12px;
+  border-left:4px solid #3498db;
+}
+.section-title{
+  font-size:13px;
+  font-weight:600;
+  color:#7f8c8d;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+  margin:24px 0 12px;
+  padding-left:4px;
+}
+.btn{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 18px;
+  margin-bottom:10px;
+  background:#ecf6ff;
+  border-radius:16px;
+  text-decoration:none;
+  color:#0a3d62;
+  font-weight:500;
+  transition:all 0.3s ease;
+  border:2px solid transparent;
+  position:relative;
+  overflow:hidden;
+}
+.btn::before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:100%;
+  height:100%;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition:left 0.5s;
+}
+.btn:hover::before{
+  left:100%;
+}
+.btn:hover{
+  background:#d6ecff;
+  border-color:#3498db;
+  transform:translateX(4px);
+  box-shadow:0 4px 12px rgba(52,152,219,0.2);
+}
+.btn:active{
+  transform:translateX(2px) scale(0.98);
+}
+.left{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.icon{
+  font-size:24px;
+  min-width:32px;
+  text-align:center;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce{
+  0%, 100%{
+    transform:translateY(0);
+  }
+  50%{
+    transform:translateY(-4px);
+  }
+}
+.btn:hover .icon{
+  animation:none;
+  transform:scale(1.15);
+  transition:transform 0.3s;
+}
+.btn-text{
+  flex:1;
+}
+.btn-label{
+  font-size:15px;
+  font-weight:600;
+  margin-bottom:2px;
+}
+.small{
+  font-size:12px;
+  color:#5d6d7e;
+  display:block;
+  margin-top:2px;
+}
+.arrow{
+  font-size:20px;
+  color:#3498db;
+  transition:transform 0.3s;
+}
+.btn:hover .arrow{
+  transform:translateX(4px);
+}
+.stats{
+  display:flex;
+  justify-content:space-around;
+  margin:24px 0;
+  padding:20px;
+  background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius:16px;
+  color:white;
+}
+.stat{
+  text-align:center;
+}
+.stat-number{
+  font-size:24px;
+  font-weight:700;
+  display:block;
+  margin-bottom:4px;
+}
+.stat-label{
+  font-size:11px;
+  opacity:0.9;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+}
+.services{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin:20px 0;
+}
+.service-card{
+  background:#f8fcff;
+  padding:14px;
+  border-radius:12px;
+  text-align:center;
+  border:2px solid #e8f4ff;
+  transition:all 0.3s;
+}
+.service-card:hover{
+  border-color:#3498db;
+  transform:translateY(-4px);
+  box-shadow:0 6px 16px rgba(52,152,219,0.15);
+}
+.service-icon{
+  font-size:28px;
+  margin-bottom:8px;
+}
+.service-name{
+  font-size:13px;
+  font-weight:600;
+  color:#0a3d62;
+}
+footer{
+  text-align:center;
+  margin-top:24px;
+  padding-top:20px;
+  border-top:2px solid #ecf6ff;
+  font-size:12px;
+  color:#7f8c8d;
+}
+.clients-section{
+  background:#f8fcff;
+  padding:20px;
+  border-radius:16px;
+  text-align:center;
+  margin:16px 0;
+  border:2px solid #e8f4ff;
+}
+.clients-title{
+  font-size:14px;
+  font-weight:600;
+  color:#0a3d62;
+  margin-bottom:16px;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+}
+.clients-logos{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  overflow-x:auto;
+  padding:4px;
+  flex-wrap:nowrap;
+}
+.client-logo{
+  background:white;
+  padding:8px;
+  border-radius:8px;
+  transition:all 0.3s;
+  box-shadow:0 2px 8px rgba(0,0,0,0.05);
+  cursor:pointer;
+  flex-shrink:0;
+  width:60px;
+  height:40px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.client-logo img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  max-width:50px;
+  max-height:32px;
+}
+.client-logo:hover{
+  transform:translateY(-4px) scale(1.05);
+  box-shadow:0 6px 16px rgba(52,152,219,0.2);
+}
+.social-proof{
+  background:#fff9e6;
+  padding:12px;
+  border-radius:12px;
+  text-align:center;
+  margin:16px 0;
+  border-left:4px solid #f39c12;
+}
+.stars{
+  color:#f39c12;
+  font-size:18px;
+  margin-bottom:4px;
+}
+.review-text{
+  font-size:13px;
+  color:#7f8c8d;
+  font-style:italic;
+}
+@media (max-width: 480px){
+  .card{
+    padding:24px 16px;
+  }
+  h1{
+    font-size:24px;
+  }
+  .services{
+    grid-template-columns:1fr;
+  }
+  .client-logo{
+    width:55px;
+    height:36px;
+    padding:6px;
+  }
+  .client-logo img{
+    max-width:45px;
+    max-height:28px;
+  }
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">
+    <img src="https://cdn.shopify.com/s/files/1/0926/5342/0877/files/Design_sans_titre_17.png?v=1766955635" alt="AIS CLEANING">
+  </div>
+  <h1>AIS CLEANING</h1>
+  <div class="tagline">✨ We Make It Clean ✨</div>
+  
+  <div class="desc">
+    <strong>Service de nettoyage professionnel</strong><br>
+    Entretien de surfaces vitrées • Intervention en hauteur • Accès difficile
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-number">5+</span>
+      <span class="stat-label">Ans d'expérience</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">150+</span>
+      <span class="stat-label">Prestations réussies</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">24/7</span>
+      <span class="stat-label">Disponibilité</span>
+    </div>
+  </div>
+
+  <div class="clients-section">
+    <div class="clients-title">Ils nous ont fait confiance</div>
+    <div class="clients-logos">
+      <div class="client-logo">
+        <img src="https://cdn.shopify.com/s/files/1/0926/5342/0877/files/izac-squarelogo-1456219906731.webp?v=1766956116" alt="IZAC">
+      </div>
+      <div class="client-logo">
+        <img src="https://cdn.shopify.com/s/files/1/0926/5342/0877/files/telechargement.png?v=1766956115" alt="Client 2">
+      </div>
+      <div class="client-logo">
+        <img src="https://cdn.shopify.com/s/files/1/0926/5342/0877/files/telechargement_1.png?v=1766956108" alt="Client 3">
+      </div>
+      <div class="client-logo">
+        <img src="https://cdn.shopify.com/s/files/1/0926/5342/0877/files/344478202_155067740863838_1063593430777775436_n.jpg?v=1766956384" alt="Client 4">
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">🔧 Nos Services</div>
+
+  <div class="services">
+    <div class="service-card">
+      <div class="service-icon">🪟</div>
+      <div class="service-name">Nettoyage Vitres</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏢</div>
+      <div class="service-name">Façades</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🧹</div>
+      <div class="service-name">Entretien</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⛰️</div>
+      <div class="service-name">Accès Difficile</div>
+    </div>
+  </div>
+
+  <div class="social-proof">
+    <div class="stars">★★★★★</div>
+    <div class="review-text">"Service impeccable et professionnel !"</div>
+  </div>
+
+  <div class="section-title">📱 Contactez-nous</div>
+  
+  <a class="btn" href="tel:+33634401316">
+    <div class="left">
+      <div class="icon">📞</div>
+      <div class="btn-text">
+        <div class="btn-label">Appeler maintenant</div>
+        <span class="small">+33 6 34 40 13 16</span>
+      </div>
+    </div>
+    <span class="arrow">➜</span>
+  </a>
+
+  <a class="btn" href="https://wa.me/33634401316?text=Bonjour%2C%20je%20souhaite%20un%20devis%20pour%20un%20nettoyage" target="_blank">
+    <div class="left">
+      <div class="icon">💬</div>
+      <div class="btn-text">
+        <div class="btn-label">WhatsApp</div>
+        <span class="small">Réponse rapide garantie</span>
+      </div>
+    </div>
+    <span class="arrow">➜</span>
+  </a>
+
+  <a class="btn" href="mailto:aiscleaning59@gmail.com?subject=Demande%20de%20devis&body=Bonjour%2C%0A%0AJe%20souhaite%20obtenir%20un%20devis%20pour%3A%0A">
+    <div class="left">
+      <div class="icon">✉️</div>
+      <div class="btn-text">
+        <div class="btn-label">Email</div>
+        <span class="small">aiscleaning59@gmail.com</span>
+      </div>
+    </div>
+    <span class="arrow">➜</span>
+  </a>
+
+  <a class="btn" href="https://www.snapchat.com/add/aiscleaning" target="_blank">
+    <div class="left">
+      <div class="icon">👻</div>
+      <div class="btn-text">
+        <div class="btn-label">Snapchat</div>
+        <span class="small">@aiscleaning</span>
+      </div>
+    </div>
+    <span class="arrow">➜</span>
+  </a>
+
+  <a class="btn" href="data:text/vcard;charset=utf-8,BEGIN%3AVCARD%0AVERSION%3A3.0%0AFN%3AAIS%20CLEANING%0AORG%3AAIS%20CLEANING%0ATEL%3BTYPE%3DCELL%3A%2B33634401316%0AEMAIL%3Aaiscleaning59%40gmail.com%0AURL%3Ahttps%3A%2F%2Fwa.me%2F33634401316%0ANOTE%3AWe%20Make%20It%20Clean%20-%20Service%20de%20nettoyage%20professionnel%0AEND%3AVCARD" download="AIS_CLEANING.vcf">
+    <div class="left">
+      <div class="icon">💾</div>
+      <div class="btn-text">
+        <div class="btn-label">Sauvegarder le contact</div>
+        <span class="small">Ajouter à vos contacts</span>
+      </div>
+    </div>
+    <span class="arrow">➜</span>
+  </a>
+
+  <footer>
+    <strong>© 2025 AIS CLEANING</strong><br>
+    Service professionnel de nettoyage<br>
+    <span style="font-size:10px; opacity:0.7;">Disponible 7j/7 pour vos urgences</span>
+  </footer>
+</div>
+</body>
+</html>
